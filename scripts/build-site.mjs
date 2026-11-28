@@ -1,6 +1,6 @@
 import { build } from 'vite';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { relative, resolve } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 await build();
@@ -55,10 +55,11 @@ const htmlFiles = async (directory) => {
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/gs)].map((match) => [match[1].toLowerCase(), match[3]]));
 const xml = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const entries = [];
+const ostatakDirectory = resolve('dist', 'demos', 'ostatak') + sep;
 for (const filename of await htmlFiles(resolve('dist'))) {
   let html = await readFile(filename, 'utf8');
-  // Standalone articles, notes and demos do not use the React HTML template.
-  if (!html.includes('cloud.umami.is/script.js') && /<\/head>/i.test(html)) {
+  // Ostatak accepts local CSV files and should run without the external analytics script.
+  if (!filename.startsWith(ostatakDirectory) && !html.includes('cloud.umami.is/script.js') && /<\/head>/i.test(html)) {
     html = html.replace(/<\/head>/i, `${analyticsScript}\n</head>`);
     await writeFile(filename, html);
   }

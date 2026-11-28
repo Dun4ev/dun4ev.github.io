@@ -84,4 +84,6 @@ assert.ok(!/Disallow:\s*\//.test(robots), 'Googlebot must be allowed to crawl pu
 const notFound = await readFile('dist/404.html', 'utf8');
 assert.ok(!notFound.includes('window.location'), 'Unknown URLs must not redirect to the home page.');
 assert.ok(notFound.includes('noindex,follow'));
+const ostatak = await readFile('dist/demos/ostatak/index.html', 'utf8');
+assert.ok(!ostatak.includes('cloud.umami.is/script.js'), 'Ostatak must not load the Umami tracker.');
 console.log(`SEO checks passed: ${urls.length} pages, ${internalLinks} internal links and ${images} images; metadata, languages, sitemap and 404 behavior verified.`);

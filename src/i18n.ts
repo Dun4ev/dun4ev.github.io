@@ -13,7 +13,7 @@ export const createSiteI18n = (language: SiteLanguage) => {
         lng: language,
         supportedLngs: ['en', 'ru'],
         fallbackLng: 'en',
-        initImmediate: false,
+        initAsync: false,
         interpolation: {
             escapeValue: false,
         },
