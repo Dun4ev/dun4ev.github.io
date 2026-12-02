@@ -23,7 +23,7 @@ export const localizedHref = (href: string, language: SiteLanguage): string => {
     const canonicalPath = page === '/' ? '/' : `${page}/`;
     return `${language === 'ru' ? '/ru' : ''}${canonicalPath}${suffix}`;
   }
-  const standaloneArticle = pathname.match(/^\/articles\/(agent-incident-map|document-reading-atlas)(?:\/(?:ru|es))?\/?$/);
+  const standaloneArticle = pathname.match(/^\/articles\/(agent-incident-map|document-reading-atlas|millennium-problems-ai)(?:\/(?:ru|es))?\/?$/);
   if (standaloneArticle) {
     return `/articles/${standaloneArticle[1]}/${language === 'ru' ? 'ru/' : ''}${suffix}`;
   }

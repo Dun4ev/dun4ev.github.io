@@ -418,6 +418,18 @@ export const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
 
 export const ARTICLES: ArticleItem[] = [
   {
+    id: 'millennium-problems-ai',
+    title: 'The Millennium Problems in the age of AI',
+    description: 'How the seven problems connect, what mathematicians have proved, and where AI is contributing.',
+    category: 'Mathematics & AI',
+    date: 'Dec 3, 2026',
+    readTime: 'Illustrated article',
+    href: '/articles/millennium-problems-ai/',
+    image: '/images/articles/millennium-problems-ai/cover.webp',
+    tags: ['P vs NP', 'Navier-Stokes', 'AI'],
+    highlight: 'A map of the seven problems, with research milestones and links to the original work'
+  },
+  {
     id: 'document-reading-atlas',
     title: 'How Machines Learned to Read Documents',
     description: 'A visual history of machine reading, from optical digit recognition to questions about engineering drawings.',
