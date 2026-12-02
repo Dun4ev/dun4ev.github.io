@@ -23,8 +23,9 @@ export const localizedHref = (href: string, language: SiteLanguage): string => {
     const canonicalPath = page === '/' ? '/' : `${page}/`;
     return `${language === 'ru' ? '/ru' : ''}${canonicalPath}${suffix}`;
   }
-  if (/^\/articles\/agent-incident-map(?:\/(?:ru|es))?\/?$/.test(pathname)) {
-    return `/articles/agent-incident-map/${language === 'ru' ? 'ru/' : ''}${suffix}`;
+  const standaloneArticle = pathname.match(/^\/articles\/(agent-incident-map|document-reading-atlas)(?:\/(?:ru|es))?\/?$/);
+  if (standaloneArticle) {
+    return `/articles/${standaloneArticle[1]}/${language === 'ru' ? 'ru/' : ''}${suffix}`;
   }
   if (pathname.replace(/\/$/, '') === '/demos/epc-document-flow') {
     return `/demos/epc-document-flow/?lang=${language}`;

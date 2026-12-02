@@ -418,6 +418,20 @@ export const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
 
 export const ARTICLES: ArticleItem[] = [
   {
+    id: 'document-reading-atlas',
+    title: 'How Machines Learned to Read Documents',
+    description: 'A visual history of machine reading, from optical digit recognition to questions about engineering drawings.',
+    category: 'AI & Engineering Documents',
+    date: 'Dec 2, 2026',
+    readTime: '3 min read',
+    href: '/articles/document-reading-atlas/',
+    image: '/images/articles/document-reading-atlas/cover.webp',
+    imageWidth: 450,
+    imageHeight: 800,
+    tags: ['OCR', 'Document AI', 'Engineering Drawings'],
+    highlight: '59 milestones and 20 links between research works, with primary sources'
+  },
+  {
     id: 'epc-document-flow',
     title: 'AI-Assisted EPC Document Review Animation',
     description: 'A bilingual, 24-second visual note showing how AI supports vendor-document review within EPC: classification, requirement checks, inconsistency detection, initial comments, and consolidation of stakeholder feedback before EPC issues the reply.',

@@ -437,6 +437,15 @@
         "description": "Interactive investigations and publications about practical AI use, engineering automation, documentation workflows, and IT career frameworks.",
         "view_all": "Open all articles",
         "items": {
+            "document-reading-atlas": {
+                "title": "How Machines Learned to Read Documents",
+                "description": "A visual history of machine reading, from optical digit recognition to questions about engineering drawings.",
+                "category": "AI & Engineering Documents",
+                "date": "Dec 2, 2026",
+                "readTime": "3 min read",
+                "highlight": "59 milestones and 20 links between research works, with primary sources",
+                "image_alt": "Poster with a vertical timeline and colored research threads"
+            },
             "epc-document-flow": {
                 "title": "Engineering Process Animation for EPC Presentations",
                 "description": "A bilingual, 24-second visual note about AI-assisted review of vendor documentation. Within EPC, AI classifies documents, checks requirements, identifies inconsistencies, prepares initial comments, and consolidates feedback from the design institute and client. EPC reviews the result and issues the reply to the vendor.",
