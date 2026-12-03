@@ -441,9 +441,35 @@ const App: React.FC<{ initialPath?: string }> = ({ initialPath = '/' }) => {
 
 const SpatialDemoFallback = () => (
   <main className="min-h-screen bg-slate-900 px-6 py-20 text-slate-200">
-    <h1 className="text-3xl font-bold">Spatial navigation demo</h1>
-    <p className="mt-4 max-w-xl text-slate-400">An interactive exploration of Andrej Dunaev's engineering experience, projects and publications.</p>
-    <a href="/" className="mt-6 inline-block text-teal-300">Back to portfolio</a>
+    <div className="mx-auto max-w-4xl">
+      <h1 className="text-3xl font-bold">Spatial navigation demo</h1>
+      <p className="mt-4 max-w-xl text-slate-400">An interactive exploration of Andrej Dunaev's engineering experience, projects and publications. The same experience and selected work are available below while the interactive view loads, or when JavaScript is unavailable.</p>
+      <nav className="mt-6 flex flex-wrap gap-6 text-teal-300" aria-label="Portfolio sections">
+        <a href="/">Back to portfolio</a>
+        <a href="/projects/">All projects</a>
+        <a href="/articles/">Articles</a>
+        <a href="/knowledge-base/">Knowledge base</a>
+      </nav>
+      <section className="mt-12" aria-labelledby="spatial-fallback-experience">
+        <h2 id="spatial-fallback-experience" className="text-2xl font-semibold">Engineering experience</h2>
+        {JOBS.map((job) => (
+          <article key={job.id} className="mt-8">
+            <h3 className="text-xl font-semibold">{job.company}: {job.title}</h3>
+            <p className="mt-2 text-slate-400">{job.period} · {job.location}</p>
+            {job.description.map((paragraph) => <p key={paragraph} className="mt-3 text-slate-400">{paragraph}</p>)}
+          </article>
+        ))}
+      </section>
+      <section className="mt-12" aria-labelledby="spatial-fallback-projects">
+        <h2 id="spatial-fallback-projects" className="text-2xl font-semibold">Selected work</h2>
+        {PROJECTS.slice(0, 5).map((project) => (
+          <article key={project.id} className="mt-8">
+            <h3 className="text-xl font-semibold">{project.link ? <a href={project.link} className="text-teal-300">{project.title}</a> : project.title}</h3>
+            <p className="mt-3 text-slate-400">{project.description}</p>
+          </article>
+        ))}
+      </section>
+    </div>
   </main>
 );
 

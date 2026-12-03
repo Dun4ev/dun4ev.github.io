@@ -411,7 +411,7 @@ export const KNOWLEDGE_ITEMS: KnowledgeItem[] = [
     description: 'A Russian-language visual guide to working with AI coding agents: task definition, planning, iterative delivery, quality checks, integration, and follow-up improvement loops.',
     category: 'AI Agents',
     format: 'Interactive HTML',
-    href: '/knowledge-base/karpathy-agent-guide/index.html',
+    href: '/knowledge-base/karpathy-agent-guide/',
     tags: ['AI Agents', 'Coding Workflow', 'Delivery', 'Quality Checks']
   }
 ];

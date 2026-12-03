@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#20372d"><title>Ostatak | Что осталось от доставки</title><meta name="robots" content="noindex,follow"><meta name="description" content="Ostatak: a working RU/EN restaurant payout reconciliation prototype with synthetic data, local CSV processing and traceable calculations. No AI or platform connections."><link rel="canonical" href="https://dun4ev.com/demos/ostatak/"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#20372d"><title>Ostatak | Что осталось от доставки</title><meta name="description" content="Ostatak: a working RU/EN restaurant payout reconciliation prototype with synthetic data, local CSV processing and traceable calculations. No AI or platform connections."><link rel="canonical" href="https://dun4ev.com/demos/ostatak/"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css"></head>
 <body>
 <aside class="sidebar">
  <a class="brand" href="#overview" aria-label="Ostatak, обзор"><span class="brandmark">o<span></span></span>ostatak<span class="branddot">.</span></a>
@@ -9,9 +9,20 @@
  <nav><button data-page="overview" class="nav active"><span>◫</span>Обзор доставки</button><button data-page="orders" class="nav"><span>≡</span>Заказы и сверка</button><button data-page="research" class="nav"><span>↗</span>Исследование</button></nav>
  <div class="sidebar-bottom"><div class="side-note"><span class="tiny-tag">ЛОКАЛЬНЫЙ ПРОТОТИП</span><p>За каждым числом<br>есть строка отчета.</p><small>Файлы обрабатываются в браузере. После перезагрузки возвращается демо.</small></div><button id="reset" class="reset">↺ Загрузить демо заново</button><div class="byline">Сделано для маленьких кухонь</div></div>
 </aside>
-<main>
+<main id="overview">
  <header class="topbar"><span class="breadcrumb">Финансы <span>/</span> <b id="page-label">Обзор доставки</b></span><div class="top-actions"><div class="language-switch" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru" aria-pressed="true" lang="ru">RU</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div><span id="mode" class="mode">ДЕМО · ВЫМЫШЛЕННЫЕ ДАННЫЕ</span><button id="import-open" class="button dark"><span>＋</span> Загрузить отчеты</button></div></header>
- <div id="content"></div>
+ <div id="content">
+  <section aria-labelledby="demo-title">
+   <div class="page-heading"><div><div class="eyebrow">ДЕМО · ВЫМЫШЛЕННЫЕ ДАННЫЕ / SYNTHETIC DATA</div><h1 id="demo-title">Ostatak: сверка выплат доставки</h1><p lang="en">Restaurant delivery payout reconciliation prototype.</p></div></div>
+   <div class="queue"><div class="section-heading"><h2>Что показывает прототип / What the prototype shows</h2></div><div class="inspector">
+    <p>Ostatak сопоставляет заказы и выплаты из двух CSV по шаблону, показывает удержания и арифметические расхождения, сохраняет ссылки на исходные строки и позволяет скачать сверку. Демонстрационные данные и ставки вымышлены. Расхождение требует проверки и не означает подтвержденную ошибку платформы.</p>
+    <p class="fine" lang="en">Ostatak matches orders and payouts from two CSV files in its template, shows deductions and arithmetic differences, preserves source-row references and exports the reconciliation. Demo data and rates are synthetic. A discrepancy requires review and is not proof of a platform error.</p>
+    <p class="fine">Файлы обрабатываются локально в браузере. Подключений к платформам доставки нет; оригинальные выгрузки и PDF не поддерживаются. Для интерактивной демонстрации нужен JavaScript.</p>
+    <p class="fine" lang="en">Files are processed locally in the browser. There are no delivery-platform connections; original platform exports and PDF files are not supported. JavaScript is needed for the interactive demo.</p>
+    <p class="fine"><a class="text-button" href="/ru/projects/">Проекты Андрея Дунаева ↗</a> · <a class="text-button" href="/projects/" lang="en">Andrej Dunaev's projects ↗</a></p>
+   </div></div>
+  </section>
+ </div>
  <footer><span>ostatak <b>значит «остаток».</b> Понимайте цифры до следующей выплаты.</span><span>Прототип · 07.10.2026</span></footer>
 </main>
 <dialog id="import-dialog"><form id="import-form"><div class="dialog-heading"><div><div class="eyebrow">ВАШИ ДАННЫЕ</div><h2>Сверим два отчета.</h2></div><button type="button" class="icon-button" id="import-close" aria-label="Закрыть">×</button></div><p>В этой версии нужен CSV по нашему шаблону. Оригинальные выгрузки Wolt/Glovo, PDF и подключение к аккаунтам еще не поддерживаются.</p><div class="file-grid"><label class="file-box"><span>01 / Заказы</span><small>Сумма, дата, себестоимость продукта</small><input type="file" id="orders-file" accept=".csv,text/csv" required><a href="orders-demo.csv" download>Скачать пример заказов ↗</a></label><label class="file-box"><span>02 / Выплаты</span><small>Удержания и полученная сумма</small><input type="file" id="payouts-file" accept=".csv,text/csv" required><a href="payouts-demo.csv" download>Скачать пример выплат ↗</a></label></div><p class="fine">Только RSD, суммы до двух знаков после точки. Один заказ и одна выплата на пару platform + order_id. Все удержания вводятся положительными; paid может быть отрицательным. Не более 2 МБ и 5000 строк в каждом файле. Возвраты другого периода и частичные выплаты нужно предварительно согласовать и объединить.</p><div id="import-error" role="alert" class="form-error"></div><div class="dialog-bottom"><small>Файлы никуда не отправляются.<br>Новые данные заменят текущую сессию.</small><button type="submit" class="button dark">Сопоставить отчеты →</button></div></form></dialog>
