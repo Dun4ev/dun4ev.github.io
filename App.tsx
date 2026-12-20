@@ -329,7 +329,7 @@ const App: React.FC<{ initialPath?: string }> = ({ initialPath = '/' }) => {
               <FadeIn>
                 <div className="mt-12">
                   <h3 className="mb-6 text-sm font-semibold text-teal-300">{t('projects.demo_title')}</h3>
-                  {PROJECTS.filter(project => project.id === 'action-register').map(project => <div key={project.id} className="mb-8"><ProjectCard project={project} /><a href={href(project.caseStudy!)} className="relative mt-3 inline-flex items-center gap-2 text-sm font-medium text-teal-300 hover:text-slate-100">{t('projects.read_case')}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></div>)}
+                  {PROJECTS.filter(project => project.id === 'compressor-station-3d' || project.id === 'action-register').map(project => <div key={project.id} className="mb-8"><ProjectCard project={project} />{project.caseStudy && <a href={href(project.caseStudy)} className="relative mt-3 inline-flex items-center gap-2 text-sm font-medium text-teal-300 hover:text-slate-100">{t('projects.read_case')}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>}</div>)}
                   <a className="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 group/link text-base font-semibold" href={href('/projects')} onClick={handleProjectsClick}>
                     <span>{t('projects.view_archive')} <span className="inline-block"><ArrowUpRight className="inline-block h-4 w-4 ml-1 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1" /></span></span>
                   </a>

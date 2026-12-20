@@ -164,6 +164,11 @@
                 "description": "An interactive engraving of an imagined gas facility. Follow a single pipe through 12 connected scenes, from the mountainside to engineering drawings and the hidden mechanisms that keep gas moving.",
                 "category": "Interactive engraving"
             },
+            "compressor-station-3d": {
+                "title": "3D Gas Compressor Station",
+                "description": "Follow gas through the filters, compressor and air cooler. Switch between an electric motor and a gas turbine, then open the turbine casing to see how it drives the shaft.",
+                "category": "Interactive Demo"
+            },
             "blackburn-flight": {
                 "title": "Blackburn Type D (1912)",
                 "description": "Inspect the wooden frame, then fly the monoplane from its open cockpit. Pass through four rings to see photographs of the original aircraft and follow its story.",
@@ -318,7 +323,7 @@
         "open_version": "Open {{version}}",
         "read_case": "Read the case study",
         "try_demo": "Try the demo",
-        "demo_title": "Interactive demo: Action Register"
+        "demo_title": "Interactive projects"
     },
     "projectsPage": {
         "install_extension": "Install from Chrome Web Store",

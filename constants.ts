@@ -140,6 +140,18 @@ export const PROJECTS: Project[] = [
     impact: 'Brings everyday information into one new tab while keeping the existing Chrome search provider.'
   },
   {
+    id: 'compressor-station-3d',
+    title: '3D Gas Compressor Station',
+    description: 'Follow gas through the filters, compressor and air cooler. Switch between an electric motor and a gas turbine, then open the turbine casing to see how it drives the shaft.',
+    tools: ['Blender', 'Three.js', 'Web Audio'],
+    link: 'https://dun4ev.com/compressor-station-3d/?lang=en&drive=gas&step=3',
+    linkRu: 'https://dun4ev.com/compressor-station-3d/?lang=ru&drive=gas&step=3',
+    image: '/images/projects/compressor-station-3d.webp',
+    imageWidth: 1366,
+    imageHeight: 768,
+    category: 'Interactive Demo',
+  },
+  {
     id: 'action-register',
     title: 'Action Register',
     description: 'A bilingual web app for tracking team actions, deadlines and outcomes. Managers review progress and accept completed work; registrars maintain records; employees see their assigned tasks. Includes a table, a drag-and-drop board, comments and email-to-draft import.',

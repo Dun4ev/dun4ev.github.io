@@ -13,6 +13,7 @@ interface ProjectsPageProps {
 
 // Catalogue categories describe the format. Select engineering projects by their purpose.
 const engineeringProjectIds = new Set([
+  'compressor-station-3d',
   'pizza-tt426-3d',
   'pizza-tt426-3d-g4argon',
   'engineering-process-management-system',
