@@ -2,7 +2,7 @@
   "username": "Dun4ev",
   "name": "Dun4ev",
   "url": "https://github.com/Dun4ev",
-  "generatedAt": "2026-12-26T09:51:51.450Z",
+  "generatedAt": "2026-12-27T10:11:18.196Z",
   "totalContributions": 1512,
   "colors": [
     "#9be9a8",
@@ -11,53 +11,6 @@
     "#216e39"
   ],
   "weeks": [
-    {
-      "firstDay": "2025-12-21",
-      "contributionDays": [
-        {
-          "color": "#ebedf0",
-          "contributionCount": 0,
-          "date": "2025-12-21",
-          "weekday": 0
-        },
-        {
-          "color": "#9be9a8",
-          "contributionCount": 4,
-          "date": "2025-12-22",
-          "weekday": 1
-        },
-        {
-          "color": "#9be9a8",
-          "contributionCount": 2,
-          "date": "2025-12-23",
-          "weekday": 2
-        },
-        {
-          "color": "#ebedf0",
-          "contributionCount": 0,
-          "date": "2025-12-24",
-          "weekday": 3
-        },
-        {
-          "color": "#ebedf0",
-          "contributionCount": 0,
-          "date": "2025-12-25",
-          "weekday": 4
-        },
-        {
-          "color": "#ebedf0",
-          "contributionCount": 0,
-          "date": "2025-12-26",
-          "weekday": 5
-        },
-        {
-          "color": "#ebedf0",
-          "contributionCount": 0,
-          "date": "2025-12-27",
-          "weekday": 6
-        }
-      ]
-    },
     {
       "firstDay": "2025-12-28",
       "contributionDays": [
@@ -2499,6 +2452,17 @@
           "contributionCount": 0,
           "date": "2026-12-26",
           "weekday": 6
+        }
+      ]
+    },
+    {
+      "firstDay": "2026-12-27",
+      "contributionDays": [
+        {
+          "color": "#ebedf0",
+          "contributionCount": 0,
+          "date": "2026-12-27",
+          "weekday": 0
         }
       ]
     }
