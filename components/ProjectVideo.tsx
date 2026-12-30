@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pause, Play, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Project } from '../types';
 
@@ -49,6 +49,20 @@ export const ProjectVideo: React.FC<Props> = ({ video, poster, title }) => {
     }
   }, [visible, reducedMotion, choice, open]);
 
+  const togglePreview = () => {
+    const preview = previewRef.current;
+    if (!preview) return;
+    if (!preview.paused) {
+      setChoice('pause');
+      preview.pause();
+    } else {
+      setChoice('play');
+      // Directly use the user gesture; a rejected play can be retried.
+      preview.muted = true;
+      void preview.play().catch(() => setPlaying(false));
+    }
+  };
+
   const openFull = (event: React.MouseEvent<HTMLAnchorElement>) => {
     // Keep the normal file link as a fallback, including modified clicks.
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialogRef.current?.showModal) return;
@@ -63,18 +77,12 @@ export const ProjectVideo: React.FC<Props> = ({ video, poster, title }) => {
 
   return (
     <>
-      <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
-        <a ref={linkRef} href={fullUrl} onClick={openFull} aria-label={t('projects.watch_video', { title })} className="group/video relative block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-teal-300">
+      <div className="group/preview relative aspect-video w-full overflow-hidden bg-slate-900">
+        <a ref={linkRef} href={fullUrl} onClick={openFull} aria-label={t('projects.watch_video', { title })} title={t('projects.watch_video', { title })} className="relative block h-full w-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-teal-300">
           <video ref={previewRef} src={assetUrl(video.preview)} poster={poster} muted playsInline loop preload="none" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} className="h-full w-full object-cover" />
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span className="rounded-full border border-white/40 bg-black/55 p-2.5 text-white transition-colors group-hover/video:bg-black/80">
-              <Play className="h-5 w-5 fill-current" />
-            </span>
-          </span>
-          <span className="absolute bottom-2 left-2 rounded bg-black/65 px-1.5 py-0.5 text-xs font-medium text-white" aria-hidden="true">0:41</span>
         </a>
-        <button type="button" onClick={() => setChoice(playing ? 'pause' : 'play')} aria-label={t(playing ? 'projects.pause_preview' : 'projects.play_preview')} className="absolute bottom-0 right-0 flex h-10 w-10 items-center justify-center rounded-tl-lg bg-black/65 text-white hover:bg-black/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300">
-          {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+        <button type="button" onClick={togglePreview} aria-label={t(playing ? 'projects.pause_preview' : 'projects.play_preview')} className="absolute bottom-1 right-1 rounded bg-black/75 px-2 py-1 text-xs font-medium text-white pointer-events-none opacity-0 transition-opacity group-hover/preview:pointer-events-auto group-hover/preview:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300">
+          {t(playing ? 'projects.pause_preview' : 'projects.play_preview')}
         </button>
       </div>
       <dialog ref={dialogRef} onClose={closeFull} onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close(); }} aria-label={title} className="m-auto w-[min(94vw,1100px)] max-w-[94vw] overflow-hidden rounded-xl border border-slate-700 bg-slate-900 p-0 text-slate-100 shadow-2xl backdrop:bg-black/80">
