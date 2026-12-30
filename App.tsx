@@ -280,6 +280,14 @@ const App: React.FC<{ initialPath?: string }> = ({ initialPath = '/' }) => {
                 <SkillCloud data={D3_DATA} />
               </FadeIn>
 
+              <FadeIn>
+                <div className="mt-8 space-y-3">
+                  <h3 className="text-sm font-bold uppercase tracking-widest text-teal-300">{t('skills.education.title')}</h3>
+                  <p className="text-base leading-relaxed text-slate-400">{t('skills.education.degree')}</p>
+                  <p className="text-base leading-relaxed text-slate-400">{t('skills.education.certificates')}</p>
+                </div>
+              </FadeIn>
+
             </section>
 
             {/* PROJECTS SECTION */}

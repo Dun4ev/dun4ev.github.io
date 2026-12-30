@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<rect width="960" height="540" rx="24" fill="#0f172a"/>
+<g stroke="#2dd4bf" stroke-opacity=".65" stroke-width="4" fill="none"><path d="M226 142L480 270 734 142M226 398L480 270 734 398"/><circle cx="480" cy="270" r="115" stroke-dasharray="7 14"/></g>
+<g fill="#1e293b" stroke="#475569" stroke-width="2"><rect x="72" y="74" width="308" height="116" rx="15"/><rect x="580" y="74" width="308" height="116" rx="15"/><rect x="72" y="350" width="308" height="116" rx="15"/><rect x="580" y="350" width="308" height="116" rx="15"/></g>
+<circle cx="480" cy="270" r="96" fill="#134e4a" stroke="#5eead4" stroke-width="3"/>
+<g fill="#e2e8f0" font-family="Arial,sans-serif" font-size="29" text-anchor="middle" font-weight="600"><text x="226" y="144">Documents</text><text x="734" y="144">Revisions</text><text x="226" y="419">Correspondence</text><text x="734" y="419">Decisions</text><text x="480" y="264" fill="#ccfbf1" font-size="32">Project</text><text x="480" y="304" fill="#ccfbf1" font-size="32">Brain</text></g>
+<text x="480" y="504" text-anchor="middle" font-family="Arial,sans-serif" fill="#94a3b8" font-size="19">Obsidian • Python • Source verification</text>
+</svg>

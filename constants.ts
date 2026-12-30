@@ -19,16 +19,18 @@ export const JOBS: Job[] = [
     id: 'comita',
     company: 'Comita Technics d.o.o.',
     title: 'Chief Engineering Expert in the Planning, Monitoring, and Reporting Group',
-    period: 'Aug 2025 — Present',
+    period: 'Aug 2025 — Dec 2026',
     location: 'Belgrade, Serbia',
     description: [
-      'Review multidisciplinary design packages and contractor proposals. Work with several design institutes, contractors and suppliers to resolve discrepancies across piping, civil, electrical and instrumentation drawings.',
-      'Built a semi-automated workflow that tracks vendor document revisions, flags missing deliverables, consolidates comments and prepares transmittals. A team member checks and sends each outgoing package.',
-      'Built a searchable master document register (MDR) with about 2,000-2,500 entries. It cross-checks files against the client’s register and directs engineers to the current revision on SharePoint.',
-      'Automated the preparation of technical queries (TQRs) and linked them to project records in Obsidian. Used the workflow to prepare, track and issue 38 queries by November 2026.',
-      'Automated distribution of reviewed maintenance reports. In one batch of about 100 reports, routing took 5-10 seconds compared with about 29 minutes manually.',
+      "Reviewed multidisciplinary design solutions and contractor proposals. Investigated discrepancies across piping, civil, electrical and instrumentation documents and prepared technical assessments for management decisions.",
+      "Coordinated technical interfaces between design institutes, equipment vendors and construction contractors. Prepared and verified technical data for procurement and coordinated technical queries and clarifications.",
+      "Built a semi-automated workflow that tracks vendor document revisions, flags missing deliverables, consolidates comments and prepares transmittals. A team member checked and sent each outgoing package.",
+      "Built a searchable master document register (MDR) with about 2,000-2,500 entries. It cross-checked files against the client’s register and directed engineers to the current revision on SharePoint.",
+      "Built an Engineering Project Brain in Obsidian linking project documents, correspondence, revisions and decisions. Developed a Python prototype to check revisions and trace AI-assisted findings back to the source material.",
+      "Automated the preparation and tracking of technical queries (TQRs). Used the workflow to prepare, track and issue 38 queries by November 2026.",
+      "Automated distribution of reviewed maintenance reports. In one batch of about 100 reports, routing took 5-10 seconds compared with about 29 minutes manually.",
     ],
-    technologies: ['Technical Review', 'Vendor Documentation', 'MDR', 'TQR', 'Python', 'Excel']
+    technologies: ['Technical Review', 'Procurement', 'MDR', 'TQR', 'Obsidian', 'Python', 'Excel']
   },
   {
     id: 'idc',
@@ -270,6 +272,20 @@ export const PROJECTS: Project[] = [
     role: 'Design & Development',
     status: 'Independent Concept',
     impact: 'Demonstrates the journey from exploring a villa to preparing an enquiry, with a fictional property and illustrative images'
+  },
+  {
+    id: 'engineering-project-brain',
+    title: 'Engineering Project Brain',
+    description: "A project knowledge base built in Obsidian with linked engineering documents, correspondence, revisions and technical decisions. A Python prototype checks revision status and traces AI-assisted findings to the original material. It supports technical review and continuity of project knowledge. The source documents and repository are private; the diagram is illustrative.",
+    tools: ['Obsidian', 'Python', 'Revision Tracking', 'Source Verification'],
+    image: '/images/projects/engineering-project-brain.svg',
+    imageWidth: 960,
+    imageHeight: 540,
+    category: 'Internal Tool',
+    usedAtWork: true,
+    role: 'Creator',
+    status: 'Internal knowledge base and Python prototype',
+    impact: "Helps engineers locate related information and verify findings against their original sources.",
   },
   {
     id: 'engineering-process-management-system',
@@ -593,6 +609,7 @@ export const D3_DATA: GraphData = {
 
     // Tech / Tools
     { id: "Python", group: 2, radius: 18 },
+    { id: "Obsidian", group: 2, radius: 14 },
     { id: "Document Checks", group: 2, radius: 15 },
     { id: "Power Query", group: 2, radius: 15 },
     { id: "Document Automation", group: 2, radius: 18 },
@@ -643,6 +660,7 @@ export const D3_DATA: GraphData = {
     { source: "Project Mgmt", target: "Cost Est.", value: 3 },
 
     // Data Center
+    { source: "Data & AI", target: "Obsidian", value: 3 },
     { source: "Data & AI", target: "Python", value: 5 },
     { source: "Data & AI", target: "Document Checks", value: 4 },
     { source: "Data & AI", target: "Power Query", value: 4 },
