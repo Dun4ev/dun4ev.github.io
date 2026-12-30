@@ -1,5 +1,6 @@
 import React from 'react';
 import { Project } from '../types';
+import { ProjectVideo } from './ProjectVideo';
 import { Folder, Github, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -37,7 +38,11 @@ export const ProjectCard: React.FC<Props> = ({ project }) => {
 
       {/* Project Image Column */}
       <div className="z-10 sm:col-span-2 mt-1">
-        {imageSrc ? (
+        {project.video ? (
+          <div className="relative w-full rounded-lg overflow-hidden border border-slate-700 group-hover:border-teal-300/50 transition-colors">
+            <ProjectVideo video={project.video} poster={imageSrc} title={t(`projects.items.${project.id}.title`)} />
+          </div>
+        ) : imageSrc ? (
           <div className="relative w-full aspect-video rounded-lg overflow-hidden border border-slate-700 group-hover:border-teal-300/50 transition-colors">
             <img
               src={imageSrc}

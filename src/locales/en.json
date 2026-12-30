@@ -327,13 +327,17 @@
             },
             "engineering-project-brain": {
                 "title": "Engineering Project Brain",
-                "description": "A project knowledge base built in Obsidian with linked engineering documents, correspondence, revisions and technical decisions. A Python prototype checks revision status and traces AI-assisted findings to the original material. It supports technical review and continuity of project knowledge. The source documents and repository are private; the diagram is illustrative.",
+                "description": "A project knowledge base built in Obsidian with linked engineering documents, correspondence, revisions and technical decisions. A Python prototype checks revision status and traces AI-assisted findings to the original material. It supports technical review and continuity of project knowledge. The source documents and repository are private; the video explains the workflow through illustrative examples.",
                 "category": "Internal Tool",
                 "role": "Creator",
                 "status": "Internal knowledge base and Python prototype",
                 "impact": "Helps engineers locate related information and verify findings against their original sources."
             }
         },
+        "watch_video": "Watch video: {{title}}",
+        "pause_preview": "Pause animation",
+        "play_preview": "Play animation",
+        "close_video": "Close video",
         "view_source": "View source on GitHub",
         "view_live_site": "Open live website",
         "open_version": "Open {{version}}",

@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Project } from '../types';
+import { ProjectVideo } from './ProjectVideo';
 import { localizedHref } from '../src/routes';
 
 const resolveImageSrc = (imagePath?: string) => {
@@ -39,7 +40,11 @@ export const ProjectGridCard: React.FC<ProjectGridCardProps> = ({ project, actio
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-slate-800 bg-slate-900/70 transition-all duration-300 hover:-translate-y-1 hover:border-teal-300/50 hover:bg-slate-800/70 hover:shadow-2xl hover:shadow-teal-950/20">
-      {imageSrc && (
+      {project.video ? (
+        <div className="overflow-hidden border-b border-slate-800">
+          <ProjectVideo video={project.video} poster={imageSrc} title={title} />
+        </div>
+      ) : imageSrc && (
         link ? (
           <a href={link} target="_blank" rel="noreferrer" className="block overflow-hidden border-b border-slate-800">
             <img

@@ -25,6 +25,7 @@ export interface Project {
   variants?: { label: string; href: string }[];
   caseStudy?: string;
   image?: string;
+  video?: { preview: string; fullEn: string; fullRu: string };
   category?: string;
   usedAtWork?: boolean;
   role?: string;

@@ -72,6 +72,19 @@ for (const url of urls) {
     }
   }
 
+  // Project Brain's lightweight preview and full presentation must match the page language.
+  if (['/', '/ru/', '/projects/', '/ru/projects/'].includes(path)) {
+    const language = path.startsWith('/ru/') ? 'ru' : 'en';
+    const preview = '/videos/project-brain/project-brain-card-loop.mp4';
+    const fullVideo = `/videos/project-brain/project-brain-${language}.mp4`;
+    const videoTags = [...html.matchAll(/<video\b[^>]*>/gi)].map((match) => attributes(match[0]));
+    assert.ok(videoTags.some((video) => video.src === preview && video.preload === 'none'), `${path}: missing lightweight video preview.`);
+    assert.ok([...html.matchAll(/<a\b[^>]*>/gi)].map((match) => attributes(match[0])).some((link) => link.href === fullVideo), `${path}: missing localized video link.`);
+    assert.ok(!videoTags.some((video) => video.src === fullVideo), `${path}: full video must load only after opening.`);
+    await access(resolve('dist', `.${preview}`));
+    await access(resolve('dist', `.${fullVideo}`));
+  }
+
   if (path === '/' || path === '/ru/') {
     const times = [...html.matchAll(/<time\b[^>]*>/gi)].map((match) => attributes(match[0]).datetime);
     assert.ok(calendar.generatedAt && times.includes(calendar.generatedAt), `${path}: pre-rendered calendar must match the published snapshot.`);
